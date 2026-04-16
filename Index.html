@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Court — A voice coach for padel rules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ——————————————————————————————————————————————————
+     RESET + TOKENS
+  —————————————————————————————————————————————————— */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–cream: #f4ede0;
+–clay: #c2552d;
+–ink: #1a2332;
+–ink-60: rgba(26, 35, 50, 0.6);
+–ink-30: rgba(26, 35, 50, 0.3);
+–ink-20: rgba(26, 35, 50, 0.2);
+–cream-20: rgba(244, 237, 224, 0.2);
+–cream-30: rgba(244, 237, 224, 0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Inter’, system-ui, -apple-system, sans-serif;
+background: var(–cream);
+color: var(–ink);
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+overflow-x: hidden;
+}
+
+.font-display { font-family: ‘Fraunces’, Georgia, serif; font-optical-sizing: auto; }
+.italic { font-style: italic; }
+.clay { color: var(–clay); }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ——————————————————————————————————————————————————
+LAYOUT
+—————————————————————————————————————————————————— */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .container { padding: 0 48px; } }
+
+section { position: relative; }
+
+/* Grain overlay */
+.grain::before {
+content: ‘’;
+position: absolute; inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.85’ numOctaves=‘3’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.35’/%3E%3C/svg%3E”);
+opacity: 0.12; pointer-events: none; mix-blend-mode: multiply;
+}
+
+/* ——————————————————————————————————————————————————
+NAV
+—————————————————————————————————————————————————— */
+nav {
+position: relative; z-index: 20;
+display: flex; align-items: center; justify-content: space-between;
+padding: 24px;
+}
+@media (min-width: 768px) { nav { padding: 24px 48px; } }
+
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo-mark {
+width: 32px; height: 32px; border-radius: 50%;
+background: var(–clay);
+display: flex; align-items: center; justify-content: center;
+}
+.logo-mark::after {
+content: ‘’; width: 12px; height: 12px; border-radius: 50%; background: var(–cream);
+}
+.logo-text { font-family: ‘Fraunces’, Georgia, serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+
+.nav-links { display: none; align-items: center; gap: 32px; font-size: 0.875rem; }
+@media (min-width: 768px) { .nav-links { display: flex; } }
+.nav-links a { transition: color 0.2s; }
+.nav-links a:hover { color: var(–clay); }
+.nav-cta {
+padding: 8px 16px;
+border-radius: 999px;
+background: var(–ink);
+color: var(–cream);
+transition: background 0.2s;
+}
+.nav-cta:hover { background: var(–clay); color: var(–cream); }
+
+/* ——————————————————————————————————————————————————
+HERO
+—————————————————————————————————————————————————— */
+.hero { padding: 40px 24px 96px; position: relative; overflow: hidden; }
+@media (min-width: 768px) { .hero { padding: 80px 48px 96px; } }
+
+.hero-inner { max-width: 1100px; position: relative; z-index: 10; }
+
+.court-bg {
+position: absolute; right: 0; top: 0; height: 100%;
+width: 50%; opacity: 0.08; pointer-events: none;
+display: none;
+}
+@media (min-width: 768px) { .court-bg { display: block; } }
+
+.eyebrow {
+display: inline-flex; align-items: center; gap: 8px;
+padding: 4px 12px; border: 1px solid var(–ink-20);
+border-radius: 999px;
+font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+margin-bottom: 32px;
+}
+.pulse {
+width: 8px; height: 8px; border-radius: 50%; background: var(–clay);
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.4; transform: scale(1.2); }
+}
+
+.hero h1 {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: clamp(3.5rem, 14vw, 9rem);
+line-height: 0.85;
+letter-spacing: -0.03em;
+font-weight: 300;
+margin-bottom: 40px;
+}
+.hero h1 em { font-style: italic; font-weight: 400; color: var(–clay); }
+.hero h1 strong { font-weight: 600; }
+
+.hero-grid {
+display: grid;
+gap: 40px;
+align-items: end;
+margin-top: 56px;
+}
+@media (min-width: 768px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+
+.hero-copy {
+font-size: 1.125rem;
+color: var(–ink-60);
+line-height: 1.6;
+max-width: 560px;
+}
+@media (min-width: 768px) { .hero-copy { font-size: 1.25rem; } }
+
+.hero-ctas { display: flex; flex-direction: column; gap: 12px; }
+
+.btn {
+display: inline-flex; align-items: center; justify-content: space-between;
+padding: 16px 24px;
+font-weight: 500; font-size: 1rem;
+transition: all 0.25s;
+border-radius: 2px;
+}
+.btn-primary { background: var(–ink); color: var(–cream); }
+.btn-primary:hover { background: var(–clay); }
+.btn-secondary { border: 1px solid var(–ink-30); color: var(–ink); }
+.btn-secondary:hover { border-color: var(–clay); color: var(–clay); }
+.btn span + span { transition: transform 0.25s; }
+.btn:hover span + span { transform: translateX(4px); }
+
+/* Fade-in animation for hero */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.hero-inner { animation: fadeUp 0.8s ease-out; }
+
+/* ——————————————————————————————————————————————————
+MARQUEE
+—————————————————————————————————————————————————— */
+.marquee {
+border-top: 1px solid var(–ink-20);
+border-bottom: 1px solid var(–ink-20);
+background: var(–ink);
+color: var(–cream);
+padding: 20px 0;
+overflow: hidden;
+}
+.marquee-track {
+display: flex;
+gap: 48px;
+white-space: nowrap;
+font-family: ‘Fraunces’, Georgia, serif;
+font-style: italic;
+font-size: 1.5rem;
+animation: scroll 40s linear infinite;
+}
+@media (min-width: 768px) { .marquee-track { font-size: 1.875rem; } }
+.marquee-item { display: flex; align-items: center; gap: 48px; flex-shrink: 0; }
+.marquee-dot { color: var(–clay); }
+@keyframes scroll {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* ——————————————————————————————————————————————————
+GAME
+—————————————————————————————————————————————————— */
+.game {
+background: var(–clay);
+color: var(–cream);
+padding: 96px 24px;
+overflow: hidden;
+}
+@media (min-width: 768px) { .game { padding: 128px 48px; } }
+
+.game-bg {
+position: absolute; inset: 0; opacity: 0.1; pointer-events: none;
+}
+
+.game-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 10; }
+
+.game-head {
+display: flex; align-items: baseline; justify-content: space-between;
+flex-wrap: wrap; gap: 16px; margin-bottom: 48px;
+}
+
+.game h2 {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: clamp(2.5rem, 8vw, 4.5rem);
+font-weight: 300;
+line-height: 1;
+}
+.game h2 em { font-style: italic; }
+
+.game-progress {
+font-size: 0.75rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+opacity: 0.8;
+}
+
+.game-card {
+border: 1px solid var(–cream-30);
+padding: 32px;
+transition: opacity 0.4s, transform 0.4s;
+}
+@media (min-width: 768px) { .game-card { padding: 48px; } }
+
+.game-label {
+font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+opacity: 0.7; margin-bottom: 16px;
+}
+
+.game-scenario {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.5rem;
+line-height: 1.25;
+font-style: italic;
+font-weight: 300;
+margin-bottom: 32px;
+}
+@media (min-width: 768px) { .game-scenario { font-size: 1.875rem; } }
+
+.game-question { font-size: 1rem; margin-bottom: 32px; opacity: 0.9; }
+@media (min-width: 768px) { .game-question { font-size: 1.125rem; } }
+
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.answer-btn {
+padding: 24px;
+border: 2px solid var(–cream);
+font-weight: 600;
+text-align: left;
+transition: all 0.25s;
+}
+.answer-btn:hover { background: var(–cream); color: var(–clay); }
+.answer-btn .label {
+font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+opacity: 0.7; margin-bottom: 4px;
+font-weight: 500;
+}
+.answer-btn .text { font-size: 1.125rem; }
+
+/* Result badge */
+.verdict {
+display: inline-block;
+padding: 4px 12px;
+font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+margin-bottom: 16px;
+}
+.verdict-correct { background: var(–cream); color: var(–clay); }
+.verdict-wrong { background: var(–ink); color: var(–cream); }
+
+/* Voice playback */
+.voice {
+background: rgba(26, 35, 50, 0.3);
+border: 1px solid var(–cream-20);
+padding: 20px;
+}
+@media (min-width: 768px) { .voice { padding: 24px; } }
+
+.voice-head {
+display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.voice-avatar {
+width: 32px; height: 32px; border-radius: 50%;
+background: var(–cream);
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+}
+.voice-avatar::after {
+content: ‘’; width: 8px; height: 8px; border-radius: 50%; background: var(–clay);
+}
+.voice-wave { display: flex; align-items: center; gap: 3px; flex: 1; height: 24px; }
+.voice-bar {
+flex: 1;
+background: var(–cream);
+border-radius: 999px;
+min-height: 3px;
+height: 3px;
+animation: wave 0.9s ease-in-out infinite;
+}
+.voice.done .voice-bar { animation: none; height: 3px; }
+@keyframes wave {
+0%, 100% { height: 3px; }
+50% { height: 18px; }
+}
+.voice-label {
+font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+opacity: 0.7;
+}
+.voice-text {
+font-size: 1rem; line-height: 1.6; min-height: 3em;
+}
+@media (min-width: 768px) { .voice-text { font-size: 1.125rem; } }
+.caret {
+display: inline-block; width: 2px; height: 1em; background: var(–cream);
+margin-left: 2px; vertical-align: middle; animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.reveal-footer {
+margin-top: 24px;
+display: flex; align-items: center; justify-content: space-between;
+flex-wrap: wrap; gap: 16px;
+}
+.citation { font-size: 0.875rem; opacity: 0.8; }
+.citation strong { font-weight: 600; }
+
+.next-btn {
+padding: 12px 24px;
+background: var(–cream); color: var(–ink);
+font-weight: 600;
+transition: all 0.25s;
+}
+.next-btn:hover { background: var(–ink); color: var(–cream); }
+
+/* Result screen */
+.result-score {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: clamp(6rem, 20vw, 12rem);
+line-height: 1;
+font-weight: 300;
+margin-bottom: 16px;
+}
+.result-score .total { opacity: 0.4; }
+
+.result-msg {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.5rem;
+font-style: italic;
+font-weight: 300;
+max-width: 600px;
+margin-bottom: 32px;
+}
+@media (min-width: 768px) { .result-msg { font-size: 1.875rem; } }
+
+/* Signup */
+.signup-label {
+font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+opacity: 0.7; margin-bottom: 12px;
+}
+.signup-row { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 640px) { .signup-row { flex-direction: row; } }
+
+.signup-input {
+flex: 1;
+padding: 16px 20px;
+background: var(–cream);
+color: var(–ink);
+border: none;
+font-family: inherit;
+font-size: 1rem;
+}
+.signup-input:focus {
+outline: 2px solid var(–ink);
+outline-offset: 0;
+}
+.signup-input::placeholder { color: rgba(26, 35, 50, 0.4); }
+
+.signup-btn {
+padding: 16px 32px;
+background: var(–ink); color: var(–cream);
+font-weight: 600;
+transition: all 0.25s;
+}
+.signup-btn:hover:not(:disabled) { background: var(–cream); color: var(–clay); }
+.signup-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.signup-success {
+background: var(–cream); color: var(–clay); padding: 24px;
+}
+.signup-success-title {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.5rem; font-weight: 600; margin-bottom: 4px;
+}
+.signup-success-text { font-size: 0.875rem; opacity: 0.8; }
+
+.hidden { display: none !important; }
+
+/* ——————————————————————————————————————————————————
+HOW IT WORKS
+—————————————————————————————————————————————————— */
+.how { padding: 96px 24px; }
+@media (min-width: 768px) { .how { padding: 128px 48px; } }
+
+.how-inner { max-width: 1200px; margin: 0 auto; }
+
+.how h2 {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: clamp(2.5rem, 8vw, 4.5rem);
+font-weight: 300; line-height: 1;
+max-width: 780px;
+margin-bottom: 64px;
+}
+.how h2 em { font-style: italic; color: var(–clay); }
+
+.steps { display: grid; gap: 32px; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+
+.step { border-top: 2px solid var(–ink); padding-top: 24px; }
+.step-num {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 3rem;
+color: var(–clay);
+font-weight: 300;
+margin-bottom: 16px;
+}
+.step h3 {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.5rem;
+font-weight: 600;
+margin-bottom: 12px;
+}
+.step p {
+color: var(–ink-60);
+line-height: 1.6;
+}
+
+.trust {
+margin-top: 96px;
+padding-top: 40px;
+border-top: 1px solid var(–ink-20);
+display: grid; gap: 24px;
+}
+@media (min-width: 768px) { .trust { grid-template-columns: repeat(3, 1fr); } }
+
+.trust-stat {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 2.25rem;
+font-weight: 300;
+color: var(–clay);
+}
+.trust-desc {
+font-size: 0.875rem;
+color: var(–ink-60);
+margin-top: 4px;
+}
+
+/* ——————————————————————————————————————————————————
+FAQ
+—————————————————————————————————————————————————— */
+.faq { background: var(–ink); color: var(–cream); padding: 96px 24px; }
+@media (min-width: 768px) { .faq { padding: 128px 48px; } }
+
+.faq-inner { max-width: 900px; margin: 0 auto; }
+
+.faq h2 {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: clamp(2.5rem, 8vw, 4.5rem);
+font-weight: 300; line-height: 1;
+margin-bottom: 64px;
+}
+.faq h2 em { font-style: italic; color: var(–clay); }
+
+.faq-list { border-top: 1px solid var(–cream-20); }
+.faq-item { border-bottom: 1px solid var(–cream-20); }
+.faq-q {
+width: 100%;
+padding: 24px 0;
+display: flex; align-items: baseline; justify-content: space-between;
+text-align: left; gap: 24px;
+cursor: pointer;
+}
+.faq-q-text {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.25rem;
+font-weight: 300;
+}
+@media (min-width: 768px) { .faq-q-text { font-size: 1.5rem; } }
+.faq-toggle {
+font-family: ‘Fraunces’, Georgia, serif;
+font-size: 1.875rem;
+color: var(–clay);
+flex-shrink: 0;
+transition: transform 0.25s;
+}
+.faq-a {
+max-height: 0; overflow: hidden;
+transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 24px; }
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-a p {
+font-size: 1rem; line-height: 1.6;
+color: rgba(244, 237, 224, 0.8);
+max-width: 720px;
+}
+@media (min-width: 768px) { .faq-a p { font-size: 1.125rem; } }
+
+/* ——————————————————————————————————————————————————
+FOOTER
+—————————————————————————————————————————————————— */
+footer {
+padding: 48px 24px;
+background: var(–cream);
+border-top: 1px solid var(–ink-20);
+}
+@media (min-width: 768px) { footer { padding: 48px; } }
+
+.footer-inner {
+max-width: 1200px; margin: 0 auto;
+display: flex; flex-direction: column; gap: 24px;
+align-items: flex-start;
+}
+@media (min-width: 768px) {
+.footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.footer-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.footer-tag { font-size: 0.75rem; opacity: 0.6; margin-left: 16px; }
+.footer-right { font-size: 0.75rem; opacity: 0.6; }
+</style>
+
+</head>
+<body>
+
+<!-- ———————————————————————— NAV ———————————————————————— -->
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Court</span>
+  </div>
+  <div class="nav-links">
+    <a href="#game">Quiz</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a href="#signup" class="nav-cta">Get early access</a>
+  </div>
+</nav>
+
+<!-- ———————————————————————— HERO ———————————————————————— -->
+
+<section class="hero grain">
+  <svg class="court-bg" viewBox="0 0 400 600" fill="none" aria-hidden="true">
+    <rect x="50" y="50" width="300" height="500" stroke="#1a2332" stroke-width="2" />
+    <line x1="50" y1="300" x2="350" y2="300" stroke="#1a2332" stroke-width="2" />
+    <line x1="200" y1="150" x2="200" y2="450" stroke="#1a2332" stroke-width="2" />
+    <line x1="50" y1="150" x2="350" y2="150" stroke="#1a2332" stroke-width="2" />
+    <line x1="50" y1="450" x2="350" y2="450" stroke="#1a2332" stroke-width="2" />
+  </svg>
+
+  <div class="hero-inner">
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      <span>Private beta · Summer 2026</span>
+    </div>
+
+```
+<h1>
+  Know <em>the rule.</em><br />
+  <strong>Not the argument.</strong>
+</h1>
+
+<div class="hero-grid">
+  <p class="hero-copy">
+    Court is a voice coach for padel. Ask a rules question mid-match — out loud, hands
+    free — and get an authoritative answer in under three seconds. Straight from the
+    FIP rulebook. No Googling. No shouting across the net.
+  </p>
+  <div class="hero-ctas">
+    <a href="#game" class="btn btn-primary">
+      <span>Play the rules quiz</span>
+      <span>→</span>
+    </a>
+    <a href="#how" class="btn btn-secondary">
+      <span>How it works</span>
+      <span>↓</span>
+    </a>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ———————————————————————— MARQUEE ———————————————————————— -->
+
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ———————————————————————— GAME ———————————————————————— -->
+
+<section class="game" id="game">
+  <svg class="game-bg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g id="gameCircles"></g>
+  </svg>
+
+  <div class="game-inner">
+    <div class="game-head">
+      <h2>In, out, or <em>let?</em></h2>
+      <div class="game-progress" id="gameProgress">Quiz · 5 questions</div>
+    </div>
+
+```
+<!-- Intro card -->
+<div class="game-card" id="cardIntro">
+  <p style="font-size: 1.125rem; line-height: 1.6; max-width: 720px; margin-bottom: 32px;">
+    Five scenarios pulled from real on-court arguments. For each one, pick what you think
+    the rule says. We'll tell you whether you're right — and give you the rulebook
+    citation. Most players get two or three. Let's see how you do.
+  </p>
+  <button class="next-btn" id="btnStart">
+    Start the quiz <span style="display:inline-block;">→</span>
+  </button>
+</div>
+
+<!-- Question card -->
+<div class="game-card hidden" id="cardQuestion">
+  <div class="game-label">Scenario</div>
+  <p class="game-scenario" id="qScenario"></p>
+  <div class="game-question" id="qQuestion"></div>
+
+  <div class="answer-grid" id="answerGrid">
+    <button class="answer-btn" data-choice="in">
+      <div class="label">A</div>
+      <div class="text" id="labelIn"></div>
+    </button>
+    <button class="answer-btn" data-choice="fault">
+      <div class="label">B</div>
+      <div class="text" id="labelFault"></div>
+    </button>
+  </div>
+
+  <div id="revealArea" class="hidden" style="margin-top: 8px;">
+    <div class="verdict" id="verdict"></div>
+    <div class="voice" id="voicePlayback">
+      <div class="voice-head">
+        <div class="voice-avatar"></div>
+        <div class="voice-wave" id="voiceWave"></div>
+        <div class="voice-label">Coach</div>
+      </div>
+      <p class="voice-text" id="voiceText"></p>
+    </div>
+    <div class="reveal-footer">
+      <div class="citation">Citation · <strong id="ruleCitation"></strong></div>
+      <button class="next-btn" id="btnNext">
+        <span id="btnNextText">Next question</span>
+        <span style="display:inline-block;">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Result card -->
+<div class="game-card hidden" id="cardResult">
+  <div class="game-label">Your score</div>
+  <div class="result-score"><span id="scoreNum">0</span><span class="total">/5</span></div>
+  <p class="result-msg" id="resultMsg"></p>
+  <div id="signup">
+    <div class="signup-label">Get early access</div>
+    <div class="signup-row" id="signupRow">
+      <input type="email" class="signup-input" id="emailInput" placeholder="your@email.com" />
+      <button class="signup-btn" id="signupBtn" disabled>Join the beta</button>
+    </div>
+    <div class="signup-success hidden" id="signupSuccess">
+      <div class="signup-success-title">You're on the list.</div>
+      <p class="signup-success-text">We'll email you when the beta opens. In the meantime — win an argument or two.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ———————————————————————— HOW IT WORKS ———————————————————————— -->
+
+<section class="how" id="how">
+  <div class="how-inner">
+    <h2>Built for the <em>moment</em> of the argument.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Tap or say 'Hey Coach'</h3>
+        <p>One big button. Optional wake word for true hands-free use. Works with AirPods so your phone stays in the bag.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Ask anything in the rulebook</h3>
+        <p>Plain English. 'Is it out if it hits the light?' 'When can I play off my own glass?' No precise wording needed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Hear the answer in under 3 seconds</h3>
+        <p>Short, clear, cited. Court always tells you which rule it's quoting — and tells you when something isn't covered.</p>
+      </div>
+    </div>
+
+```
+<div class="trust">
+  <div>
+    <div class="trust-stat">FIP</div>
+    <div class="trust-desc">Single authoritative source — the official Federación Internacional de Pádel rulebook.</div>
+  </div>
+  <div>
+    <div class="trust-stat">&lt;3s</div>
+    <div class="trust-desc">Target response time from tap to first spoken word. No games are paused for long.</div>
+  </div>
+  <div>
+    <div class="trust-stat">0</div>
+    <div class="trust-desc">Hallucinated rules. If it's not in the FIP rulebook, Court will tell you it doesn't know.</div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ———————————————————————— FAQ ———————————————————————— -->
+
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <h2>Questions, <em>answered.</em></h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ———————————————————————— FOOTER ———————————————————————— -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="logo-mark" style="width: 24px; height: 24px;"></div>
+      <span class="logo-text" style="font-size: 1.125rem;">Court</span>
+      <span class="footer-tag">Voice coach for padel. A rules reference, not an official.</span>
+    </div>
+    <div class="footer-right">© 2026 Court · Not affiliated with the FIP</div>
+  </div>
+</footer>
+
+<!-- ———————————————————————— SCRIPTS ———————————————————————— -->
+
+<script>
+// ——————————————————————————————————————————————
+// DATA
+// ——————————————————————————————————————————————
+const QUESTIONS = [
+  {
+    scenario: "Your opponent hits a hard shot. The ball bounces on your side, hits your back glass, then bounces again before you can return it.",
+    question: "Can you still play the ball after the second bounce?",
+    answer: "fault",
+    inLabel: "Still in play",
+    outLabel: "Point lost",
+    explainer: "The ball must be returned before it bounces a second time on the ground. Glass contact doesn't count as a bounce — only the ground does. Two ground bounces ends the point.",
+    rule: "Rule 8",
+  },
+  {
+    scenario: "You smash the ball and it flies out of your opponent's court, over the fence, but lands back inside their court after hitting a light fixture.",
+    question: "Is the point yours?",
+    answer: "fault",
+    inLabel: "Point won",
+    outLabel: "Point lost",
+    explainer: "Any contact with a fixture outside the court — lights, ceiling, netting, external structures — ends the point immediately. It doesn't matter where the ball ends up afterwards.",
+    rule: "Rule 9",
+  },
+  {
+    scenario: "Your opponent hits a lob. You let it bounce on your side, then it strikes your own back glass. You return it over the net in one shot.",
+    question: "Legal return?",
+    answer: "in",
+    inLabel: "Legal",
+    outLabel: "Fault",
+    explainer: "After the ball bounces once on your side, it can hit your own walls any number of times before you return it. You just have to get it back over the net before a second ground bounce.",
+    rule: "Rule 8",
+  },
+  {
+    scenario: "You serve. The ball clips the top of the net, lands correctly in the service box, and then hits the side glass before your opponent can reach it.",
+    question: "What's the call?",
+    answer: "fault",
+    inLabel: "Ace",
+    outLabel: "Let — replay",
+    explainer: "A serve that touches the net and lands correctly is a let — the serve is replayed with no penalty. It's not an ace, and it's not a fault.",
+    rule: "Rule 4",
+  },
+  {
+    scenario: "Mid-rally, your partner's racket flies out of their hand and touches the net while the ball is still in play on the other side.",
+    question: "What happens?",
+    answer: "fault",
+    inLabel: "Play on",
+    outLabel: "Point lost",
+    explainer: "A player, their partner, or anything they're wearing or carrying — including a dropped racket — touching the net while the ball is live ends the point. Your team loses it.",
+    rule: "Rule 10",
+  },
+];
+
+const MARQUEE_ITEMS = [
+  "Is it out if it hits the light?",
+  "Can I play the ball after two wall bounces?",
+  "What counts as a let on serve?",
+  "Does a dropped racket end the point?",
+  "Can I hit through the gap?",
+  "When is a double bounce legal?",
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "Does this replace a referee?",
+    a: "No. Court is a reference, not an official. For tournaments with an umpire, the umpire's call stands. Court is for the other 99% of padel — social and club matches — where there's no ref and an argument has just broken out.",
+  },
+  {
+    q: "What about tactics and technique?",
+    a: "V1 is rules only. We're being deliberate about scope. Tactics, technique and drills are on the roadmap for later releases, but the rules use-case is the one genuinely solved by a voice agent — so that's where we start.",
+  },
+  {
+    q: "Which rulebook does it use?",
+    a: "The current official FIP rules, version-pinned and displayed in the app. National federation variants (LTA, FEP, etc.) are a later addition behind a setting.",
+  },
+  {
+    q: "How does it work with earbuds?",
+    a: "Perfectly. The realistic on-court setup is AirPods or similar with your phone in your bag. Wake word or a double-tap on your earbuds activates Court. Nothing to look at.",
+  },
+  {
+    q: "What does it cost?",
+    a: "A free tier with unlimited questions. A Pro tier (£3.99/mo) adds faster voice, Apple Watch, history export. Pro exists mainly to cover API costs at scale.",
+  },
+];
+
+// ——————————————————————————————————————————————
+// STATE
+// ——————————————————————————————————————————————
+const state = {
+  step: 0, // 0 = intro, 1-5 = questions, 6 = result
+  answers: [],
+  revealing: false,
+};
+
+// ——————————————————————————————————————————————
+// DOM REFS
+// ——————————————————————————————————————————————
+const $ = (id) => document.getElementById(id);
+
+const cardIntro = $("cardIntro");
+const cardQuestion = $("cardQuestion");
+const cardResult = $("cardResult");
+const btnStart = $("btnStart");
+const btnNext = $("btnNext");
+const btnNextText = $("btnNextText");
+const qScenario = $("qScenario");
+const qQuestion = $("qQuestion");
+const labelIn = $("labelIn");
+const labelFault = $("labelFault");
+const answerGrid = $("answerGrid");
+const revealArea = $("revealArea");
+const verdict = $("verdict");
+const voicePlayback = $("voicePlayback");
+const voiceText = $("voiceText");
+const voiceWave = $("voiceWave");
+const ruleCitation = $("ruleCitation");
+const gameProgress = $("gameProgress");
+const scoreNum = $("scoreNum");
+const resultMsg = $("resultMsg");
+const emailInput = $("emailInput");
+const signupBtn = $("signupBtn");
+const signupRow = $("signupRow");
+const signupSuccess = $("signupSuccess");
+
+// ——————————————————————————————————————————————
+// INIT: build marquee, voice-wave bars, game bg, FAQ
+// ——————————————————————————————————————————————
+function buildMarquee() {
+  const track = $("marqueeTrack");
+  const triple = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  track.innerHTML = triple.map(t =>
+    `<span class="marquee-item">${t}<span class="marquee-dot">◉</span></span>`
+  ).join("");
+}
+
+function buildVoiceWave() {
+  const bars = [];
+  for (let i = 0; i < 32; i++) {
+    const delay = ((i * 0.04) % 0.6).toFixed(2);
+    const dur = (0.6 + (i % 4) * 0.15).toFixed(2);
+    bars.push(`<div class="voice-bar" style="animation-delay: ${delay}s; animation-duration: ${dur}s;"></div>`);
+  }
+  voiceWave.innerHTML = bars.join("");
+}
+
+function buildGameBg() {
+  const g = $("gameCircles");
+  const circles = [];
+  for (let i = 0; i < 20; i++) {
+    circles.push(`<circle cx="${i * 60 + 30}" cy="300" r="200" fill="none" stroke="#f4ede0" stroke-width="1" />`);
+  }
+  g.innerHTML = circles.join("");
+}
+
+function buildFAQ() {
+  const list = $("faqList");
+  list.innerHTML = FAQ_ITEMS.map((item, i) => `
+    <div class="faq-item" data-idx="${i}">
+      <button class="faq-q">
+        <span class="faq-q-text">${item.q}</span>
+        <span class="faq-toggle">+</span>
+      </button>
+      <div class="faq-a"><p>${item.a}</p></div>
+    </div>
+  `).join("");
+
+  // Click handlers
+  list.querySelectorAll(".faq-item").forEach(el => {
+    el.querySelector(".faq-q").addEventListener("click", () => {
+      const isOpen = el.classList.contains("open");
+      list.querySelectorAll(".faq-item").forEach(x => x.classList.remove("open"));
+      if (!isOpen) el.classList.add("open");
+    });
+  });
+}
+
+// ——————————————————————————————————————————————
+// GAME LOGIC
+// ——————————————————————————————————————————————
+function renderStep() {
+  cardIntro.classList.toggle("hidden", state.step !== 0);
+  cardQuestion.classList.toggle("hidden", state.step < 1 || state.step > 5);
+  cardResult.classList.toggle("hidden", state.step !== 6);
+
+  if (state.step === 0) {
+    gameProgress.textContent = "Quiz · 5 questions";
+  } else if (state.step <= 5) {
+    gameProgress.textContent = `Question ${state.step} / 5`;
+    renderQuestion();
+  } else {
+    gameProgress.textContent = "Results";
+    renderResult();
+  }
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[state.step - 1];
+  qScenario.textContent = `"${q.scenario}"`;
+  qQuestion.textContent = q.question;
+  labelIn.textContent = q.inLabel;
+  labelFault.textContent = q.outLabel;
+
+  // Reset reveal state
+  state.revealing = false;
+  answerGrid.classList.remove("hidden");
+  revealArea.classList.add("hidden");
+  voicePlayback.classList.remove("done");
+  voiceText.textContent = "";
+}
+
+function handleAnswer(choice) {
+  if (state.revealing) return;
+  const q = QUESTIONS[state.step - 1];
+  const correct = choice === q.answer;
+  state.answers.push({ choice, correct });
+  state.revealing = true;
+
+  // Show reveal
+  answerGrid.classList.add("hidden");
+  revealArea.classList.remove("hidden");
+
+  verdict.textContent = correct ? "Correct" : "Not quite";
+  verdict.className = "verdict " + (correct ? "verdict-correct" : "verdict-wrong");
+  ruleCitation.textContent = q.rule;
+  btnNextText.textContent = state.step < 5 ? "Next question" : "See result";
+
+  // Typewriter animation for voice playback
+  typewrite(q.explainer);
+}
+
+function typewrite(text) {
+  let i = 0;
+  voiceText.innerHTML = '<span class="caret"></span>';
+  voicePlayback.classList.remove("done");
+
+  const interval = setInterval(() => {
+    i++;
+    voiceText.innerHTML = escapeHtml(text.slice(0, i)) + (i < text.length ? '<span class="caret"></span>' : '');
+    if (i >= text.length) {
+      clearInterval(interval);
+      voicePlayback.classList.add("done");
+    }
+  }, 22);
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function handleNext() {
+  state.step += 1;
+  renderStep();
+}
+
+function renderResult() {
+  const score = state.answers.filter(a => a.correct).length;
+  scoreNum.textContent = score;
+
+  let msg;
+  if (score === 5) msg = "Immaculate. You've memorised the book. Court will still save you time.";
+  else if (score === 4) msg = "Very strong. But that one you missed is exactly the argument Court settles.";
+  else if (score === 3) msg = "Solid. That's roughly the average — and the gap Court fills.";
+  else if (score === 2) msg = "There's work to do. The good news: Court does it for you.";
+  else msg = "Tough round. This is exactly why we're building Court.";
+  resultMsg.textContent = msg;
+}
+
+// ——————————————————————————————————————————————
+// SIGNUP
+// ——————————————————————————————————————————————
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+emailInput.addEventListener("input", () => {
+  signupBtn.disabled = !isValidEmail(emailInput.value);
+});
+
+signupBtn.addEventListener("click", () => {
+  if (!isValidEmail(emailInput.value)) return;
+  // In production, POST email to your backend here.
+  console.log("Signup:", emailInput.value);
+  signupRow.classList.add("hidden");
+  signupSuccess.classList.remove("hidden");
+});
+
+emailInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter" && !signupBtn.disabled) signupBtn.click();
+});
+
+// ——————————————————————————————————————————————
+// EVENT WIRING
+// ——————————————————————————————————————————————
+btnStart.addEventListener("click", () => { state.step = 1; renderStep(); });
+btnNext.addEventListener("click", handleNext);
+answerGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".answer-btn");
+  if (btn) handleAnswer(btn.dataset.choice);
+});
+
+// ——————————————————————————————————————————————
+// BOOT
+// ——————————————————————————————————————————————
+buildMarquee();
+buildVoiceWave();
+buildGameBg();
+buildFAQ();
+renderStep();
+</script>
+
+</body>
+</html>
